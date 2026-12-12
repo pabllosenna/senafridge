@@ -7,4 +7,6 @@ import java.util.List;
 
 public interface FoodRepository extends JpaRepository<Food, Long> {
     List<Food> findAllByOrderByExpirationDateValueAsc();
+
+    List<Food> id(Long id);
 }
