@@ -28,11 +28,14 @@ public record ExpirationDate(
     }
 
     public boolean isExpiringWithinDays(long days) {
+        return isExpiringWithinDays(days, LocalDate.now());
+    }
+
+    public boolean isExpiringWithinDays(long days, LocalDate referenceDate) {
         if (days < 0) {
             throw new DomainValidationException("A quantidade de dias não pode ser negativa.");
         }
-        LocalDate today = LocalDate.now();
-        return !isExpired(today) && ChronoUnit.DAYS.between(today, this.value) <= days;
+        return !isExpired(referenceDate) && ChronoUnit.DAYS.between(referenceDate, this.value) <= days;
     }
 
     private static void validate(LocalDate value) {
